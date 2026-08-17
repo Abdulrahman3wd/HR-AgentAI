@@ -1,0 +1,15 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+backend/.env
+backend/data/chroma_db/
+backend/data/hr_data.db
+
+# Node / Electron
+desktop_app/node_modules/
+desktop_app/dist/
+
+# OS
+.DS_Store
+Thumbs.db

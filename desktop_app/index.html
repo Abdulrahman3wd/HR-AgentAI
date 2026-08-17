@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>HR Agent</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div class="top-controls">
+    <button id="themeToggleBtn" class="icon-btn" data-i18n="theme_dark"></button>
+    <button id="langToggleBtn" class="icon-btn" data-i18n="lang_toggle"></button>
+  </div>
+
+  <!-- Login screen -->
+  <div class="login-box" id="loginScreen">
+    <div class="login-logo">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12z"/>
+        <path d="M4 21.5c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+      </svg>
+    </div>
+    <h1 data-i18n="login_title"></h1>
+    <input type="text" id="employeeIdInput" data-i18n-placeholder="employee_id_placeholder">
+    <input type="password" id="passwordInput" data-i18n-placeholder="password_placeholder">
+    <button id="loginBtn" data-i18n="login_button"></button>
+    <div class="error" id="errorMsg"></div>
+  </div>
+
+  <!-- Main app screen -->
+  <div id="appScreen">
+    <div class="sidebar">
+<div class="sidebar-top">
+  <div class="sidebar-logo">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7">
+      <path d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12z"/>
+      <path d="M4 21.5c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+    </svg>
+  </div>
+  <div class="sidebar-user">
+    <div class="sidebar-user-name" id="welcomeMsg">HR Agent</div>
+    <div class="sidebar-user-role" id="welcomeRole"></div>
+  </div>
+  <div class="notif-wrapper">
+    <button id="notificationsBellBtn" class="notif-bell-btn">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+      </svg>
+      <span id="notificationsBadge" class="notif-badge" style="display:none;"></span>
+    </button>
+
+    <div id="notificationsDropdown" class="notif-dropdown">
+      <div class="notif-dropdown-header">
+        <span data-i18n="notifications_title"></span>
+        <button id="markAllReadBtn" data-i18n="notifications_mark_all_read"></button>
+      </div>
+      <ul id="notificationsList" class="notif-list"></ul>
+    </div>
+  </div>
+</div>
+
+      <nav class="sidebar-nav">
+        <button id="chatTabBtn" class="nav-item active">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 12c0 4.4-4 8-9 8-1.1 0-2.2-.2-3.1-.5L3 21l1.6-4.3C3.6 15.4 3 13.8 3 12c0-4.4 4-8 9-8s9 3.6 9 8z"/>
+          </svg>
+          <span data-i18n="tab_chat"></span>
+        </button>
+
+        <button id="leaveTabBtn" class="nav-item">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3.5" y="5" width="17" height="16" rx="2"/>
+            <path d="M8 3v4M16 3v4M3.5 10h17"/>
+          </svg>
+          <span data-i18n="tab_leave"></span>
+        </button>
+
+        <button id="historyTabBtn" class="nav-item">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="8.5"/>
+            <path d="M12 7.5V12l3 2"/>
+          </svg>
+          <span data-i18n="tab_history"></span>
+        </button>
+        <button id="accountTabBtn" class="nav-item">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="8" r="3.5"/>
+            <path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/>
+          </svg>
+          <span data-i18n="tab_account"></span>
+        </button>
+        <button id="dashboardTabBtn" class="nav-item" style="display:none;">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/>
+          </svg>
+          <span data-i18n="tab_dashboard"></span>
+        </button>
+        <button id="adminTabBtn" class="nav-item" style="display:none;">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3l7.5 3.5v5c0 4.6-3.2 7.9-7.5 9.5-4.3-1.6-7.5-4.9-7.5-9.5v-5L12 3z"/>
+          </svg>
+          <span data-i18n="tab_admin"></span>
+        </button>
+      </nav>
+
+      <button id="logoutBtn" class="nav-item nav-logout">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M15 17l5-5-5-5M20 12H9M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        </svg>
+        <span data-i18n="logout_button"></span>
+      </button>
+    </div>
+
+    <div class="main-content">
+
+      <!-- Chat tab -->
+      <div id="chatTabContent" class="tab-content visible">
+        <div id="messages"></div>
+        <div class="chat-input">
+          <input type="text" id="questionInput" data-i18n-placeholder="question_placeholder">
+          <button id="sendBtn" data-i18n="send_button"></button>
+        </div>
+      </div>
+
+      <!-- Leave request tab -->
+      <div id="leaveTabContent" class="tab-content">
+        <div class="scroll-panel">
+
+          <!-- Employee view -->
+          <div id="leaveEmployeeSection">
+            <div class="admin-section">
+              <h3 data-i18n="leave_new_request"></h3>
+              <form class="admin-form" id="leaveForm">
+                <input type="date" id="leaveStartDate" required>
+                <input type="date" id="leaveEndDate" required>
+                <input type="text" id="leaveReason" data-i18n-placeholder="leave_reason" style="grid-column: span 2;">
+                <button type="submit" data-i18n="leave_submit" style="grid-column: span 2;"></button>
+              </form>
+              <div class="status-msg" id="leaveStatusMsg"></div>
+            </div>
+
+            <div class="admin-section">
+              <h3 data-i18n="leave_my_requests"></h3>
+              <ul class="doc-list" id="myRequestsList"></ul>
+            </div>
+          </div>
+
+          <!-- Admin view -->
+          <div id="leaveAdminSection" style="display:none;">
+            <div class="admin-section">
+              <div class="leave-admin-header">
+                <h3 data-i18n="leave_all_requests"></h3>
+                <select id="leaveStatusFilter">
+                  <option value="" data-i18n="leave_filter_all"></option>
+                  <option value="pending" data-i18n="leave_filter_pending"></option>
+                  <option value="approved" data-i18n="leave_filter_approved"></option>
+                  <option value="rejected" data-i18n="leave_filter_rejected"></option>
+                </select>
+              </div>
+              <ul class="doc-list" id="allRequestsList"></ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- History tab -->
+      <div id="historyTabContent" class="tab-content">
+        <div class="scroll-panel">
+          <div class="upload-row" id="historyFilterRow" style="display:none;">
+            <input type="text" id="historyFilterInput" data-i18n-placeholder="history_filter_placeholder">
+            <button id="historyFilterBtn" data-i18n="history_filter_button"></button>
+            <button id="historyClearFilterBtn" data-i18n="history_clear_filter"></button>
+          </div>
+          <ul class="doc-list" id="historyList"></ul>
+        </div>
+      </div>
+      <!-- Account tab -->
+      <div id="accountTabContent" class="tab-content">
+        <div class="scroll-panel">
+          <div class="admin-section">
+            <h3 data-i18n="account_info_title"></h3>
+            <div class="account-info-box" id="accountInfoBox"></div>
+          </div>
+
+          <div class="admin-section">
+            <h3 data-i18n="account_change_password_title"></h3>
+            <form class="admin-form" id="passwordForm">
+              <input type="password" id="currentPasswordInput" data-i18n-placeholder="account_current_password" style="grid-column: span 2;" required>
+              <input type="password" id="newPasswordInput" data-i18n-placeholder="account_new_password" required>
+              <input type="password" id="confirmPasswordInput" data-i18n-placeholder="account_confirm_password" required>
+              <button type="submit" data-i18n="account_change_password_button" style="grid-column: span 2;"></button>
+            </form>
+            <div class="status-msg" id="passwordStatusMsg"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Dashboard tab (admin only) -->
+      <div id="dashboardTabContent" class="tab-content">
+        <div class="scroll-panel">
+          <div class="stats-grid" id="statsGrid"></div>
+
+          <div class="admin-section" style="margin-top: 24px;">
+            <h3 data-i18n="dashboard_top_users"></h3>
+            <ul class="top-users-list" id="topUsersList"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin tab -->
+      <div id="adminTabContent" class="tab-content">
+        <div class="scroll-panel">
+
+          <div class="admin-section">
+            <h3 id="userFormTitle" data-i18n="add_user_title"></h3>
+            <form class="admin-form" id="userForm">
+              <input type="text" id="formEmployeeId" data-i18n-placeholder="employee_id_placeholder" required>
+              <input type="text" id="formFullName" data-i18n-placeholder="full_name_placeholder" required>
+              <input type="text" id="formDepartment" data-i18n-placeholder="department_placeholder" required>
+              <input type="password" id="formPassword" data-i18n-placeholder="password_placeholder">
+              <select id="formRole">
+                <option value="employee" data-i18n="role_employee_option"></option>
+                <option value="admin" data-i18n="role_admin_option"></option>
+              </select>
+              <input type="number" id="formAnnualLeave" data-i18n-placeholder="annual_leave_placeholder" value="21">
+              <input type="number" id="formSickLeave" data-i18n-placeholder="sick_leave_placeholder" value="7">
+              <button type="submit" id="formSubmitBtn" data-i18n="add_user_button"></button>
+              <button type="button" id="formCancelBtn" style="display:none; background:#999;" data-i18n="cancel_edit_button"></button>
+            </form>
+            <div class="status-msg" id="userStatusMsg"></div>
+          </div>
+
+          <div class="admin-section">
+            <h3 data-i18n="users_list_title"></h3>
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th data-i18n="th_employee_id"></th>
+                  <th data-i18n="th_name"></th>
+                  <th data-i18n="th_department"></th>
+                  <th data-i18n="th_role"></th>
+                  <th data-i18n="th_annual_leave"></th>
+                  <th data-i18n="th_sick_leave"></th>
+                  <th data-i18n="th_actions"></th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="admin-section">
+            <h3 data-i18n="documents_title"></h3>
+            <div class="upload-row">
+              <input type="file" id="docFileInput" accept=".txt,.pdf,.docx">
+              <button id="uploadDocBtn" data-i18n="upload_button"></button>
+            </div>
+            <div class="status-msg" id="docStatusMsg"></div>
+            <ul class="doc-list" id="docList"></ul>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scripts: order matters -->
+  <script src="src/i18n.js"></script>
+  <script src="src/state.js"></script>
+  <script src="src/api.js"></script>
+  <script src="src/screens/login.js"></script>
+  <script src="src/screens/chat.js"></script>
+  <script src="src/screens/leave.js"></script>
+  <script src="src/screens/history.js"></script>
+  <script src="src/screens/notifications.js"></script>
+  <script src="src/screens/dashboard.js"></script>
+  <script src="src/screens/account.js"></script>
+  <script src="src/screens/admin.js"></script>
+  <script src="src/renderer.js"></script>
+</body>
+</html>
