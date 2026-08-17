@@ -141,6 +141,14 @@ const translations = {
     notifications_title: "الإشعارات",
     notifications_empty: "لا توجد إشعارات",
     notifications_mark_all_read: "تحديد الكل كمقروء",
+
+    // Leave calendar
+    tab_calendar: "📅 تقويم الإجازات",
+    calendar_month_names: "يناير,فبراير,مارس,أبريل,مايو,يونيو,يوليو,أغسطس,سبتمبر,أكتوبر,نوفمبر,ديسمبر",
+    calendar_day_names: "أحد,اثنين,ثلاثاء,أربعاء,خميس,جمعة,سبت",
+    calendar_legend_pending: "قيد الانتظار",
+    calendar_legend_approved: "تمت الموافقة",
+    calendar_legend_rejected: "مرفوض",
     // Language toggle
     lang_toggle: "English",
   },
@@ -278,6 +286,13 @@ const translations = {
     notifications_title: "Notifications",
     notifications_empty: "No notifications",
     notifications_mark_all_read: "Mark all as read",
+    // Leave calendar
+    tab_calendar: "📅 Leave Calendar",
+    calendar_month_names: "January,February,March,April,May,June,July,August,September,October,November,December",
+    calendar_day_names: "Sun,Mon,Tue,Wed,Thu,Fri,Sat",
+    calendar_legend_pending: "Pending",
+    calendar_legend_approved: "Approved",
+    calendar_legend_rejected: "Rejected",
     // Language toggle
     lang_toggle: "عربي",
 

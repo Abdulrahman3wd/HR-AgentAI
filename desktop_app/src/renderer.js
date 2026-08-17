@@ -47,6 +47,7 @@ const logoutBtn = document.getElementById("logoutBtn");
 
 const chatTabBtn = document.getElementById("chatTabBtn");
 const leaveTabBtn = document.getElementById("leaveTabBtn");
+const calendarTabBtn = document.getElementById("calendarTabBtn");
 const historyTabBtn = document.getElementById("historyTabBtn");
 const accountTabBtn = document.getElementById("accountTabBtn");
 const dashboardTabBtn = document.getElementById("dashboardTabBtn");
@@ -54,6 +55,7 @@ const adminTabBtn = document.getElementById("adminTabBtn");
 
 const chatTabContent = document.getElementById("chatTabContent");
 const leaveTabContent = document.getElementById("leaveTabContent");
+const calendarTabContent = document.getElementById("calendarTabContent");
 const historyTabContent = document.getElementById("historyTabContent");
 const accountTabContent = document.getElementById("accountTabContent");
 const dashboardTabContent = document.getElementById("dashboardTabContent");
@@ -67,6 +69,7 @@ function updateWelcomeMessage() {
 // ---------- Initialize screens ----------
 const chatScreen = initChatScreen();
 const leaveScreen = initLeaveScreen();
+const calendarScreen = initCalendarScreen();
 const historyScreen = initHistoryScreen();
 const accountScreen = initAccountScreen();
 const dashboardScreen = initDashboardScreen();
@@ -91,6 +94,7 @@ const tabs = {
   dashboard: { btn: dashboardTabBtn, content: dashboardTabContent },
   chat: { btn: chatTabBtn, content: chatTabContent },
   leave: { btn: leaveTabBtn, content: leaveTabContent },
+  calendar: { btn: calendarTabBtn, content: calendarTabContent },
   history: { btn: historyTabBtn, content: historyTabContent },
   account: { btn: accountTabBtn, content: accountTabContent },
   admin: { btn: adminTabBtn, content: adminTabContent },
@@ -107,6 +111,8 @@ function switchTab(tabName) {
     dashboardScreen.load();
   } else if (tabName === "leave") {
     leaveScreen.load();
+  } else if (tabName === "calendar") {
+    calendarScreen.load();
   } else if (tabName === "history") {
     historyScreen.load();
   } else if (tabName === "account") {
@@ -119,6 +125,7 @@ function switchTab(tabName) {
 dashboardTabBtn.addEventListener("click", () => switchTab("dashboard"));
 chatTabBtn.addEventListener("click", () => switchTab("chat"));
 leaveTabBtn.addEventListener("click", () => switchTab("leave"));
+calendarTabBtn.addEventListener("click", () => switchTab("calendar"));
 historyTabBtn.addEventListener("click", () => switchTab("history"));
 accountTabBtn.addEventListener("click", () => switchTab("account"));
 adminTabBtn.addEventListener("click", () => switchTab("admin"));
